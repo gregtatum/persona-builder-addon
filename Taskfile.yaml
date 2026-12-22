@@ -1,0 +1,99 @@
+version: '3'
+
+tasks:
+  default:
+    desc: List the available tasks
+    silent: true
+    cmds:
+      - task --list
+
+  confirm:
+    internal: true
+    cmds:
+      - |
+        read -p "{{.MESSAGE}} (y/N): " confirm && \
+        [ "$confirm" = "y" ] || [ "$confirm" = "Y" ] || exit 1
+
+  setup:
+    desc: Install the node dependencies
+    cmds:
+      - npm install
+
+  start:
+    desc: Launch the extension in Firefox. Set FIREFOX_BIN to pick a specific binary.
+    cmds:
+      - bash bin/run-web-ext.sh
+
+  test:
+    desc: Run the Jest tests. Use with -- <jest args>, e.g. task test -- --watch
+    env:
+      NODE_OPTIONS: --experimental-vm-modules
+    cmds:
+      - npx jest {{.CLI_ARGS}}
+
+  ts:
+    desc: Type-check the source with TypeScript
+    cmds:
+      - npx tsc --noEmit
+
+  lint:
+    desc: Lint the extension with web-ext
+    cmds:
+      - npx web-ext lint --config ./.web-ext-config.mjs {{.CLI_ARGS}}
+
+  check:
+    desc: Run the type check, the linter and the tests
+    cmds:
+      - task: ts
+      - task: lint
+      - task: test
+
+  build:
+    desc: Build an unsigned .zip of the extension into dist/
+    cmds:
+      - npx web-ext build --overwrite-dest --config ./.web-ext-config.mjs
+
+  icons:
+    desc: Regenerate the PNG icons from assets/needle-{dark,light}.svg
+    silent: true
+    cmds:
+      - |
+        command -v magick >/dev/null 2>&1 || {
+          echo "ImageMagick is required: brew install imagemagick" >&2
+          exit 1
+        }
+        # Filled paths only in the SVGs: ImageMagick's built-in renderer
+        # silently drops strokes, so a stroked icon comes out blank.
+        for variant in dark light; do
+          for size in 19 38 48 96 128; do
+            magick -background none "assets/needle-$variant.svg" \
+              -resize "${size}x${size}" -strip \
+              "assets/icons/needle-$variant-$size.png"
+          done
+          magick -background none "assets/needle-$variant.svg" \
+            -resize 256x256 -strip "assets/needle-$variant.png"
+        done
+        echo "Wrote assets/icons/needle-*.png"
+
+  release:
+    desc: Bump the version, sign, tag, and publish a GitHub release (needs AMO credentials)
+    deps:
+      - task: confirm
+        vars:
+          MESSAGE: "This pushes a tag and publishes a GitHub release. Continue?"
+    cmds:
+      - bash bin/release.sh
+
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - rm -rf dist
+
+  clean-profile:
+    desc: Delete the development Firefox profile, including anything captured in it
+    deps:
+      - task: confirm
+        vars:
+          MESSAGE: "This deletes ./profile and every dataset captured in it. Continue?"
+    cmds:
+      - rm -rf profile

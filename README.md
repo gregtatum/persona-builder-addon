@@ -131,11 +131,13 @@ Two consequences:
 
 ## Developing this addon
 
+Commands are run with [Task](https://taskfile.dev) (`brew install go-task`).
+
 ```sh
-npm install
+task setup
 # Point to your Firefox
 export FIREFOX_BIN="/Applications/Firefox.app/Contents/MacOS/firefox"
-npm run start
+task start
 ```
 
 Note that because the addon is installed as a temporary addon, your data will be
@@ -143,13 +145,21 @@ lost when you make changes and the addon does live reloading.
 
 ## Dev commands
 
+Run `task` on its own to list these.
+
 | Command | Description |
 | --- | --- |
-| `npm run start` | Launch the extension with `web-ext run`; set `FIREFOX_BIN` to a specific Firefox binary if needed |
-| `npm run lint` | Lint the extension with `web-ext lint` |
-| `npm run test` | Run Jest tests |
-| `npm run ts` | Type-check with TypeScript |
-| `npm run release` | Bump version, sync manifest, sign, tag, and publish release (needs AMO credentials) |
+| `task setup` | Install the node dependencies |
+| `task start` | Launch the extension with `web-ext run`; set `FIREFOX_BIN` to a specific Firefox binary if needed |
+| `task check` | Type check, lint, and test — everything CI would run |
+| `task test` | Run the Jest tests; `task test -- --watch` passes arguments through |
+| `task ts` | Type-check with TypeScript |
+| `task lint` | Lint the extension with `web-ext lint` |
+| `task build` | Build an unsigned `.zip` into `dist/` |
+| `task icons` | Regenerate the PNG icons from the SVGs (needs ImageMagick) |
+| `task release` | Bump version, sync manifest, sign, tag, and publish release (needs AMO credentials) |
+| `task clean` | Remove build artifacts |
+| `task clean-profile` | Delete the dev Firefox profile and everything captured in it |
 
 ## Layout
 
@@ -168,4 +178,4 @@ lost when you make changes and the addon does live reloading.
 
 The addon is signed
 [as an unlisted addon](https://addons.mozilla.org/en-US/developers/addon/5cf4894eb64a4d3c9e26/edit).
-Run `npm run release` to perform an automated release.
+Run `task release` to perform an automated release.

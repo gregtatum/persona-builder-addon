@@ -2,14 +2,6 @@
   "name": "needle-haystack-builder",
   "version": "3.0.0",
   "description": "Collect pages, questions and answers for the page_qa_needle_haystack eval suite.",
-  "main": "background.js",
-  "scripts": {
-    "start": "./bin/run-web-ext.sh",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
-    "ts": "tsc --noEmit",
-    "lint": "web-ext lint --config ./.web-ext-config.mjs",
-    "release": "./bin/release.sh"
-  },
   "keywords": [],
   "author": "",
   "devDependencies": {

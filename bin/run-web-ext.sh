@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Helper used by npm start to choose between default Firefox or a custom binary via FIREFOX_BIN when running web-ext.
+# Helper used by `task start` to choose between default Firefox or a custom binary via FIREFOX_BIN when running web-ext.
 set -euo pipefail
 
 CONFIG_PATH="./.web-ext-config.mjs"
