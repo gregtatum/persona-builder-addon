@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="256" height="256" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- The needle, drawn first so the haystack buries its tip.
+       Filled paths only: strokes do not survive every SVG rasterizer. -->
+  <g>
+    <circle cx="23" cy="5.5" r="3.0" fill="#ffffff"/>
+    <path d="M20.83 4.07 L25.17 6.93 L16.86 19.59 L12.5 21.5 L12.52 16.73 Z" fill="#ffffff"/>
+    <circle cx="23" cy="5.5" r="1.7" fill="#D5DCE4"/>
+    <path d="M21.91 4.79 L24.09 6.21 L15.78 18.87 L13.05 20.66 L13.60 17.45 Z" fill="#D5DCE4"/>
+    <circle cx="23" cy="5.5" r="0.95" fill="#ffffff"/>
+  </g>
+  <!-- The haystack -->
+  <path d="M2.5 29.5 C3.6 19 9 13.5 16 13.5 C23 13.5 28.4 19 29.5 29.5 Z" fill="#ffffff"/>
+  <path d="M5.1 28 C6.0 20.2 10.2 16 16 16 C21.8 16 26.0 20.2 26.9 28 Z" fill="#FFC44D"/>
+</svg>

@@ -1,7 +1,7 @@
 {
-  "name": "persona-builder",
+  "name": "needle-haystack-builder",
   "version": "3.0.0",
-  "description": "Build a Firefox Persona with browser history, and snapshots of HTML.",
+  "description": "Collect pages, questions and answers for the page_qa_needle_haystack eval suite.",
   "main": "background.js",
   "scripts": {
     "start": "./bin/run-web-ext.sh",
@@ -17,6 +17,7 @@
     "@types/jest": "^30.0.0",
     "fake-indexeddb": "^6.2.5",
     "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.5.2",
     "typescript": "^7.1.2",
     "web-ext": "^10.10.0"
   }

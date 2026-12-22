@@ -62,7 +62,7 @@ npx web-ext sign \
   --config ./.web-ext-config.mjs
 SIGNED_ARTIFACT="$(ls -t "$ROOT_DIR"/dist/*.xpi 2>/dev/null | head -n 1 || true)"
 if [[ -n "$SIGNED_ARTIFACT" ]]; then
-  TARGET_XPI="$ROOT_DIR/dist/persona_builder-${PKG_VERSION}.xpi"
+  TARGET_XPI="$ROOT_DIR/dist/needle_haystack_builder-${PKG_VERSION}.xpi"
   if [[ "$SIGNED_ARTIFACT" != "$TARGET_XPI" ]]; then
     mv -f "$SIGNED_ARTIFACT" "$TARGET_XPI"
   fi
@@ -87,7 +87,7 @@ git push origin main
 echo "Pushing tag $TAG to origin..."
 git push origin "$TAG"
 
-RELEASE_TITLE="${RELEASE_TITLE:-Persona Builder $TAG}"
+RELEASE_TITLE="${RELEASE_TITLE:-Needle Haystack Builder $TAG}"
 RELEASE_NOTES="${RELEASE_NOTES:-Automated release for $TAG}"
 
 echo "Publishing GitHub release $TAG with artifact $ARTIFACT ..."

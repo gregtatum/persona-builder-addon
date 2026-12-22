@@ -1,15 +1,16 @@
 {
   "manifest_version": 2,
-  "name": "Persona Builder",
+  "name": "Needle Haystack Builder",
   "version": "3.0.0",
-  "description": "Stub for capturing HTML snapshots for a Firefox persona YAML.",
+  "description": "Collect pages, questions and answers for the page_qa_needle_haystack eval suite.",
   "icons": {
-    "48": "assets/icons/person-dark-48.png",
-    "96": "assets/icons/person-dark-96.png",
-    "128": "assets/icons/person-dark-128.png"
+    "48": "assets/icons/needle-dark-48.png",
+    "96": "assets/icons/needle-dark-96.png",
+    "128": "assets/icons/needle-dark-128.png"
   },
   "permissions": [
     "activeTab",
+    "menus",
     "storage",
     "<all_urls>"
   ],
@@ -21,11 +22,11 @@
     "type": "module"
   },
   "browser_action": {
-    "default_title": "Persona Builder",
+    "default_title": "Needle Haystack Builder",
     "default_popup": "src/popup.html",
     "default_icon": {
-      "19": "assets/icons/person-dark-19.png",
-      "38": "assets/icons/person-dark-38.png"
+      "19": "assets/icons/needle-dark-19.png",
+      "38": "assets/icons/needle-dark-38.png"
     }
   },
   "browser_specific_settings": {
@@ -46,8 +47,8 @@
     }
   ],
   "commands": {
-    "example-log-command": {
-      "description": "Log that the example command works",
+    "capture-needle": {
+      "description": "Capture the current page, and the selection, as a needle",
       "suggested_key": {
         "default": "F2",
         "mac": "F2"
@@ -60,6 +61,7 @@
   },
   "web_accessible_resources": [
     "src/content.mjs",
+    "src/selector.mjs",
     "src/options.css",
     "vendor/singlefile/single-file.js"
   ]

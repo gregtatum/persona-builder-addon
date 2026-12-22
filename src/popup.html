@@ -2,21 +2,19 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Persona Builder</title>
+    <title>Needle Haystack Builder</title>
     <style>
-      body {
-        width: 340px;
-        font: 14px/1.5 "Inter", system-ui, -apple-system, sans-serif;
-        padding: 14px;
-        margin: 0;
-        background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-        color: #0f172a;
+      :root {
+        color-scheme: light;
       }
 
-      h1 {
-        font-size: 16px;
-        margin: 0 0 10px;
-        letter-spacing: 0.01em;
+      body {
+        width: 360px;
+        font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        padding: 12px;
+        margin: 0;
+        background: #f9fafb;
+        color: #0f172a;
       }
 
       .stack {
@@ -31,109 +29,265 @@
         font-weight: 600;
       }
 
+      .hint {
+        font-weight: 400;
+        color: #64748b;
+      }
+
       select,
       input,
+      textarea,
       button {
         box-sizing: border-box;
         font: inherit;
       }
 
       select,
-      input {
-        padding: 8px 10px;
-        border: 1px solid #94a3b8;
-        border-radius: 8px;
+      input,
+      textarea {
+        padding: 7px 9px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
         background: #fff;
         width: 100%;
       }
 
+      textarea {
+        resize: vertical;
+        min-height: 48px;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: 2px solid #2563eb;
+        outline-offset: -1px;
+        border-color: #2563eb;
+      }
+
       button {
-        padding: 9px 12px;
-        border-radius: 8px;
+        padding: 8px 11px;
+        border-radius: 6px;
         cursor: pointer;
         border: 1px solid transparent;
-        transition: all 120ms ease;
       }
 
       button.primary {
         background: #2563eb;
         color: #fff;
         border-color: #1d4ed8;
-        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
+        font-weight: 600;
       }
 
-      button.primary:hover {
+      button.primary:hover:not(:disabled) {
         background: #1d4ed8;
+      }
+
+      button.primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
       }
 
       button.secondary {
         background: #fff;
         color: #0f172a;
-        border-color: #94a3b8;
+        border-color: #cbd5e1;
       }
 
       button.secondary:hover {
-        border-color: #475569;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        border-color: #94a3b8;
+      }
+
+      button.link {
+        background: none;
+        border: none;
+        color: #2563eb;
+        padding: 0;
+        font-size: 12px;
+        text-align: left;
+        width: fit-content;
+      }
+
+      button.link:hover {
+        text-decoration: underline;
       }
 
       .row {
         display: flex;
-        gap: 8px;
+        gap: 6px;
         align-items: center;
       }
 
-      .row > input {
+      .row > *:first-child {
         flex: 1;
-      }
-
-      .row > button {
-        flex: 1;
-      }
-
-      .hidden {
-        display: none;
       }
 
       .toolbar {
         display: flex;
-        gap: 8px;
+        gap: 6px;
       }
 
-      .toolbar button {
+      .toolbar > * {
         flex: 1;
       }
 
-      .inset {
-        border: 1px solid #94a3b8;
-        background: #f8fafc;
-        border-radius: 10px;
-        padding: 10px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      .hidden {
+        display: none !important;
+      }
+
+      .page-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 9px 10px;
+        background: #fff;
+      }
+
+      .page-title {
+        margin: 0;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .page-url {
+        margin: 2px 0 0;
+        color: #64748b;
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .page-note {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #475569;
+      }
+
+      .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .answer-row button {
+        flex: 0 0 auto;
+        color: #b91c1c;
+        background: #fff;
+        border-color: #e2e8f0;
+        padding: 7px 9px;
+      }
+
+      .answer-row button:hover {
+        border-color: #fecdd3;
+        background: #fef2f2;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .checkbox-row input {
+        width: auto;
+      }
+
+      .checkbox-row label {
+        margin: 0;
+        font-weight: 400;
+      }
+
+      .status {
+        margin: 0;
+        font-size: 12px;
+        min-height: 16px;
+        color: #15803d;
+      }
+
+      .status.error {
+        color: #b91c1c;
+      }
+
+      .empty {
+        margin: 0;
+        color: #475569;
       }
     </style>
   </head>
   <body>
     <div class="stack">
       <div>
-        <label for="persona-select">Choose persona</label>
-        <select id="persona-select"></select>
-      </div>
-
-      <div class="toolbar">
-        <button id="add-persona" class="secondary">Add Persona</button>
-        <button id="open-options" class="secondary">View Personas</button>
-      </div>
-
-      <div id="persona-form" class="inset hidden">
-        <label for="persona-name">New persona name</label>
+        <label for="dataset-select">Dataset</label>
         <div class="row">
-          <input id="persona-name" type="text" placeholder="e.g. Researcher" />
-          <button id="save-persona" class="primary">Save</button>
+          <select id="dataset-select"></select>
+          <button id="new-dataset" class="secondary" title="New dataset">+</button>
         </div>
       </div>
 
-      <button id="capture" class="primary">Capture Page (F2)</button>
+      <div id="dataset-form" class="row hidden">
+        <input id="dataset-name" type="text" placeholder="Dataset name" />
+        <button id="save-dataset" class="primary">Save</button>
+      </div>
+
+      <div id="uncaptured" class="hidden">
+        <p class="empty">
+          This page is not in the dataset yet. Select the answer first if you
+          can — it saves typing.
+        </p>
+      </div>
+
+      <div id="page-card" class="page-card hidden">
+        <p id="page-title" class="page-title"></p>
+        <p id="page-url" class="page-url"></p>
+        <p id="page-note" class="page-note hidden"></p>
+      </div>
+
+      <button id="capture" class="primary">Capture page (F2)</button>
+
+      <div id="needle-form" class="stack hidden">
+        <div>
+          <label for="question">Question</label>
+          <textarea
+            id="question"
+            rows="2"
+            placeholder="What should the model be able to find here?"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="answer-0">
+            Answer <span class="hint">— any one of these counts as correct</span>
+          </label>
+          <div id="answers" class="answers"></div>
+          <button id="add-answer" class="link" type="button">+ Add another answer</button>
+        </div>
+
+        <div class="checkbox-row">
+          <input id="is-yes-no" type="checkbox" />
+          <label for="is-yes-no">Yes / no question</label>
+        </div>
+
+        <div>
+          <label for="evidence">
+            Evidence <span class="hint">— the passage that supports it</span>
+          </label>
+          <textarea id="evidence" rows="2"></textarea>
+        </div>
+
+        <div>
+          <label for="info-type">Kind of fact <span class="hint">— optional</span></label>
+          <select id="info-type"></select>
+        </div>
+
+        <button id="save-needle" class="primary">Save needle</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <button id="open-options" class="secondary">Open dataset</button>
+      </div>
     </div>
     <script type="module" src="./popup.mjs"></script>
   </body>
